@@ -4,11 +4,6 @@ mod window_state;
 use tauri::Manager;
 use tauri_plugin_sql::{Migration, MigrationKind};
 
-#[tauri::command]
-fn greet(name: &str) -> String {
-    format!("Hello, {}! You've been greeted from Rust!", name)
-}
-
 fn write_file_bytes(path: &str, bytes: &[u8]) -> Result<(), String> {
     std::fs::write(path, bytes).map_err(|e| format!("No se pudo guardar el archivo '{}': {}", path, e))
 }
@@ -68,7 +63,7 @@ pub fn run() {
         )
         .plugin(tauri_plugin_opener::init())
         .plugin(tauri_plugin_dialog::init())
-        .invoke_handler(tauri::generate_handler![greet, save_binary_file, save_text_file])
+        .invoke_handler(tauri::generate_handler![save_binary_file, save_text_file])
         .run(tauri::generate_context!())
         .expect("error while running tauri application");
 }
