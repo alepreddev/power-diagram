@@ -15,6 +15,7 @@ import {
   ArrowUpDown,
   AlertCircle,
   Loader2,
+  Database,
 } from "lucide-react";
 import {
   getProjects,
@@ -36,6 +37,7 @@ import {
   Select,
   SelectContent,
   SelectItem,
+  SelectItemText,
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
@@ -150,21 +152,6 @@ function removeStoredRecentProject(projectId: number): number[] {
   }
 }
 
-const getEngineBadgeColor = (engine: string) => {
-  switch (engine.toLowerCase()) {
-    case "postgres":
-      return "text-sky-500 bg-sky-500/10 border-sky-500/30";
-    case "mysql":
-      return "text-amber-500 bg-amber-500/10 border-amber-500/30";
-    case "sqlite":
-      return "text-emerald-500 bg-emerald-500/10 border-emerald-500/30";
-    case "mssql":
-      return "text-rose-500 bg-rose-500/10 border-rose-500/30";
-    default:
-      return "text-slate-500 bg-slate-500/10 border-slate-500/30";
-  }
-};
-
 interface ProjectCardProps {
   project: Project;
   badgeLabel?: string;
@@ -270,19 +257,13 @@ function ProjectCard({
     >
       <div className="space-y-2.5">
         <div className="flex items-center justify-between gap-2">
-          <div className="flex items-center gap-1.5 flex-wrap min-w-0">
-            <span
-              className={`text-[10px] uppercase font-mono font-bold px-2 py-0.5 rounded border ${getEngineBadgeColor(
-                project.db_engine
-              )}`}
-            >
-              {project.db_engine}
-            </span>
-            <span className="text-[10px] font-mono font-medium px-1.5 py-0.5 rounded bg-slate-100 dark:bg-zinc-800 text-slate-600 dark:text-zinc-300 border border-slate-200/80 dark:border-zinc-700/60">
+          <div className="flex items-center gap-2 min-w-0">
+            <DbEngineIcon engine={project.db_engine} className="w-4 h-4 shrink-0" />
+            <span className="text-[10px] font-mono font-medium px-1.5 py-0.5 rounded bg-slate-100 dark:bg-zinc-800 text-slate-600 dark:text-zinc-300 border border-slate-200/80 dark:border-zinc-700/60 shrink-0">
               {t.dashboard.tablesCount(tableCount)}
             </span>
             {badgeLabel && (
-              <span className="text-[10px] font-medium px-1.5 py-0.5 rounded bg-app-accent-subtle text-app-accent-text">
+              <span className="text-[10px] font-medium px-1.5 py-0.5 rounded bg-app-accent-subtle text-app-accent-text shrink-0">
                 {badgeLabel}
               </span>
             )}
@@ -341,13 +322,6 @@ function ProjectListItem({
         <h4 className="font-semibold text-sm text-slate-900 dark:text-zinc-100 group-hover:text-app-accent-text transition-colors truncate">
           {project.name}
         </h4>
-        <span
-          className={`text-[10px] uppercase font-mono font-bold px-2 py-0.5 rounded border shrink-0 ${getEngineBadgeColor(
-            project.db_engine
-          )}`}
-        >
-          {project.db_engine}
-        </span>
         <span className="text-[10px] font-mono font-medium px-1.5 py-0.5 rounded bg-slate-100 dark:bg-zinc-800 text-slate-600 dark:text-zinc-300 border border-slate-200/80 dark:border-zinc-700/60 shrink-0">
           {t.dashboard.tablesCount(tableCount)}
         </span>
@@ -429,21 +403,14 @@ function ProjectTableView({
                 className="group hover:bg-slate-50 dark:hover:bg-zinc-900 transition-colors cursor-pointer"
               >
                 <td className="py-2.5 px-4 border-b border-slate-100 dark:border-zinc-800/70 group-last:border-b-0">
-                  <div className="flex items-center gap-2.5 min-w-0">
-                    <DbEngineIcon engine={project.db_engine} className="w-4 h-4 shrink-0" />
-                    <span className="font-semibold text-sm text-slate-900 dark:text-zinc-100 group-hover:text-app-accent-text transition-colors truncate">
-                      {project.name}
-                    </span>
-                  </div>
+                  <span className="font-semibold text-sm text-slate-900 dark:text-zinc-100 group-hover:text-app-accent-text transition-colors truncate block">
+                    {project.name}
+                  </span>
                 </td>
                 <td className="py-2.5 px-4 whitespace-nowrap border-b border-slate-100 dark:border-zinc-800/70 group-last:border-b-0">
-                  <span
-                    className={`text-[10px] uppercase font-mono font-bold px-2 py-0.5 rounded border ${getEngineBadgeColor(
-                      project.db_engine
-                    )}`}
-                  >
-                    {project.db_engine}
-                  </span>
+                  <div className="inline-flex items-center justify-center">
+                    <DbEngineIcon engine={project.db_engine} className="w-4 h-4" />
+                  </div>
                 </td>
                 <td className="py-2.5 px-4 hidden sm:table-cell whitespace-nowrap border-b border-slate-100 dark:border-zinc-800/70 group-last:border-b-0">
                   <span className="text-xs font-mono text-slate-600 dark:text-zinc-300">
@@ -871,16 +838,48 @@ export function ProjectDashboard() {
               >
                 <SelectTrigger
                   aria-label={t.dashboard.filterEngineAria}
-                  className="h-8 w-[142px] bg-white dark:bg-zinc-900 border-slate-200 dark:border-zinc-800 shadow-none"
+                  className="h-8 w-[158px] bg-white dark:bg-zinc-900 border-slate-200 dark:border-zinc-800 shadow-none"
                 >
-                  <SelectValue />
+                  <span className="flex items-center gap-2 min-w-0 truncate">
+                    {engineFilter === "all" ? (
+                      <Database className="w-3.5 h-3.5 text-slate-400 dark:text-zinc-500 shrink-0" />
+                    ) : (
+                      <DbEngineIcon engine={engineFilter} className="w-3.5 h-3.5 shrink-0" />
+                    )}
+                    <SelectValue />
+                  </span>
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="all">{t.dashboard.filterAllEngines}</SelectItem>
-                  <SelectItem value="postgres">PostgreSQL</SelectItem>
-                  <SelectItem value="mysql">MySQL</SelectItem>
-                  <SelectItem value="sqlite">SQLite</SelectItem>
-                  <SelectItem value="mssql">SQL Server</SelectItem>
+                  <SelectItem value="all">
+                    <span className="flex items-center gap-2">
+                      <Database className="w-3.5 h-3.5 text-slate-400 dark:text-zinc-500 shrink-0" />
+                      <SelectItemText>{t.dashboard.filterAllEngines}</SelectItemText>
+                    </span>
+                  </SelectItem>
+                  <SelectItem value="postgres">
+                    <span className="flex items-center gap-2">
+                      <DbEngineIcon engine="postgres" className="w-3.5 h-3.5 shrink-0" />
+                      <SelectItemText>PostgreSQL</SelectItemText>
+                    </span>
+                  </SelectItem>
+                  <SelectItem value="mysql">
+                    <span className="flex items-center gap-2">
+                      <DbEngineIcon engine="mysql" className="w-3.5 h-3.5 shrink-0" />
+                      <SelectItemText>MySQL</SelectItemText>
+                    </span>
+                  </SelectItem>
+                  <SelectItem value="sqlite">
+                    <span className="flex items-center gap-2">
+                      <DbEngineIcon engine="sqlite" className="w-3.5 h-3.5 shrink-0" />
+                      <SelectItemText>SQLite</SelectItemText>
+                    </span>
+                  </SelectItem>
+                  <SelectItem value="mssql">
+                    <span className="flex items-center gap-2">
+                      <DbEngineIcon engine="mssql" className="w-3.5 h-3.5 shrink-0" />
+                      <SelectItemText>SQL Server</SelectItemText>
+                    </span>
+                  </SelectItem>
                 </SelectContent>
               </Select>
 
@@ -893,16 +892,24 @@ export function ProjectDashboard() {
                   aria-label={t.dashboard.sortAria}
                   className="h-8 w-[156px] bg-white dark:bg-zinc-900 border-slate-200 dark:border-zinc-800 shadow-none"
                 >
-                  <div className="flex items-center gap-1.5 truncate">
-                    <ArrowUpDown className="w-3 h-3 text-slate-400 dark:text-zinc-500 shrink-0" />
+                  <span className="flex items-center gap-1.5 min-w-0 truncate">
+                    <ArrowUpDown className="w-3.5 h-3.5 text-slate-400 dark:text-zinc-500 shrink-0" />
                     <SelectValue />
-                  </div>
+                  </span>
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="updated">{t.dashboard.sortUpdated}</SelectItem>
-                  <SelectItem value="created">{t.dashboard.sortCreated}</SelectItem>
-                  <SelectItem value="name">{t.dashboard.sortName}</SelectItem>
-                  <SelectItem value="tables">{t.dashboard.sortTables}</SelectItem>
+                  <SelectItem value="updated">
+                    <SelectItemText>{t.dashboard.sortUpdated}</SelectItemText>
+                  </SelectItem>
+                  <SelectItem value="created">
+                    <SelectItemText>{t.dashboard.sortCreated}</SelectItemText>
+                  </SelectItem>
+                  <SelectItem value="name">
+                    <SelectItemText>{t.dashboard.sortName}</SelectItemText>
+                  </SelectItem>
+                  <SelectItem value="tables">
+                    <SelectItemText>{t.dashboard.sortTables}</SelectItemText>
+                  </SelectItem>
                 </SelectContent>
               </Select>
 

@@ -6,7 +6,6 @@ import {
   Loader2,
   Save,
   Plus,
-  Database,
   FileCode2,
   Upload,
   Image as ImageIcon,
@@ -41,6 +40,7 @@ import {
   extractNodePositions,
 } from "@/lib/projectBackup";
 import { ThemeToggle } from "@/components/ui/ThemeToggle";
+import { DbEngineIcon } from "@/components/ui/DbEngineSelect";
 
 export function WorkspaceHeader() {
   const {
@@ -233,12 +233,9 @@ export function WorkspaceHeader() {
           <div className="h-4 w-px bg-slate-200 dark:bg-zinc-800" />
 
           <div className="flex items-center gap-2">
-            <Database className="w-4 h-4 text-app-accent-text" />
-            <span className="font-semibold text-sm text-slate-800 dark:text-zinc-100 truncate max-w-[200px]">
+            <DbEngineIcon engine={activeProject.db_engine} className="w-4 h-4 shrink-0" />
+            <span className="font-semibold text-sm text-slate-800 dark:text-zinc-100 truncate max-w-[220px]">
               {activeProject.name}
-            </span>
-            <span className="text-[10px] uppercase font-mono px-1.5 py-0.5 rounded bg-slate-100 text-slate-700 border border-slate-300 dark:bg-zinc-800 dark:text-zinc-300 dark:border-zinc-700/50">
-              {activeProject.db_engine}
             </span>
           </div>
         </div>

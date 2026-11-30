@@ -16,6 +16,7 @@ import {
   DialogDescription,
 } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
+import { DbEngineIcon } from "@/components/ui/DbEngineSelect";
 import { useDiagramStore } from "@/store/useDiagramStore";
 import { useTranslation } from "@/store/useSettingsStore";
 import {
@@ -170,9 +171,10 @@ export function DataDictionaryModal({ open, onOpenChange }: DataDictionaryModalP
         {/* Barra de estadísticas y botones de exportación */}
         <div className="flex flex-wrap items-center justify-between gap-3 bg-slate-50 dark:bg-zinc-950/80 border border-slate-200 dark:border-zinc-800/80 p-2.5 rounded-lg shrink-0 mt-1">
           <div className="flex items-center gap-2 text-xs text-slate-600 dark:text-zinc-400">
-            <span className="font-mono uppercase text-[10px] font-bold px-2 py-0.5 rounded bg-slate-200/80 dark:bg-zinc-800 text-slate-700 dark:text-zinc-200">
-              {model?.dbEngine}
-            </span>
+            <DbEngineIcon
+              engine={activeProject?.db_engine || "postgres"}
+              className="w-4 h-4 shrink-0"
+            />
             {model && (
               <span className="font-medium">
                 {dd.statsSummary(

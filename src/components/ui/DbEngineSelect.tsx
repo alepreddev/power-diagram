@@ -36,21 +36,28 @@ export function DbEngineIcon({
   const key = engine.toLowerCase();
   if (key === "json") {
     return (
-      <Braces
-        className={cn("w-4 h-4 text-amber-500 dark:text-amber-400 shrink-0", className)}
-      />
+      <span title="JSON" className="inline-flex items-center shrink-0">
+        <Braces
+          className={cn("w-4 h-4 text-amber-500 dark:text-amber-400 shrink-0", className)}
+        />
+      </span>
     );
   }
 
   const icon = DB_ICON_MAP[key];
   if (!icon) {
-    return <Database className={cn("w-4 h-4 text-slate-400 shrink-0", className)} />;
+    return (
+      <span title={engine} className="inline-flex items-center shrink-0">
+        <Database className={cn("w-4 h-4 text-slate-400 shrink-0", className)} />
+      </span>
+    );
   }
 
   return (
     <img
       src={icon.src}
       alt={icon.alt}
+      title={icon.alt}
       className={cn(
         "w-4 h-4 object-contain shrink-0",
         icon.darkBoost && "dark:brightness-125",
