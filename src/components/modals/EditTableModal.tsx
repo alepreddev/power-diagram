@@ -110,7 +110,7 @@ export function EditTableModal({ open, onOpenChange, tableData }: EditTableModal
                   placeholder={t.modals.tableModal.editTableNamePlaceholder}
                   value={tableName}
                   onChange={(e) => setTableName(e.target.value)}
-                  className="bg-slate-50 dark:bg-zinc-950 border-slate-300 dark:border-zinc-800 text-slate-900 dark:text-zinc-100 text-xs h-9 w-full shadow-sm"
+                  className="bg-slate-50 dark:bg-zinc-950 border-slate-300 dark:border-zinc-800 text-slate-900 dark:text-zinc-100 text-xs h-9 w-full"
                   required
                 />
               </div>
@@ -147,7 +147,7 @@ export function EditTableModal({ open, onOpenChange, tableData }: EditTableModal
                 placeholder={t.modals.tableModal.notePlaceholder}
                 value={note}
                 onChange={(e) => setNote(e.target.value)}
-                className="bg-slate-50 dark:bg-zinc-950 border-slate-300 dark:border-zinc-800 text-slate-900 dark:text-zinc-100 text-xs h-8 w-full placeholder:text-slate-400 dark:placeholder:text-zinc-500 shadow-sm"
+                className="bg-slate-50 dark:bg-zinc-950 border-slate-300 dark:border-zinc-800 text-slate-900 dark:text-zinc-100 text-xs h-8 w-full placeholder:text-slate-400 dark:placeholder:text-zinc-500"
               />
             </div>
 

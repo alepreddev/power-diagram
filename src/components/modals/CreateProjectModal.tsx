@@ -58,7 +58,7 @@ export function ProjectFormFields({
           placeholder={placeholder ?? t.modals.projectForm.namePlaceholder}
           value={name}
           onChange={(e) => onNameChange(e.target.value)}
-          className="bg-slate-50 dark:bg-zinc-950 border-slate-300 dark:border-zinc-800 text-slate-900 dark:text-zinc-100 text-xs h-10 w-full shadow-sm"
+          className="bg-slate-50 dark:bg-zinc-950 border-slate-300 dark:border-zinc-800 text-slate-900 dark:text-zinc-100 text-xs h-10 w-full"
           autoFocus
           required
         />

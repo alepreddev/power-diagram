@@ -160,7 +160,7 @@ export function TableColumnsEditor({
           return (
             <div
               key={idx}
-              className="bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 p-2 rounded-md text-xs shadow-sm hover:border-slate-300 dark:hover:border-zinc-700 transition-colors space-y-2"
+              className="bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 p-2 rounded-md text-xs hover:border-slate-300 dark:hover:border-zinc-700 transition-colors space-y-2"
             >
               <div className="grid grid-cols-1 sm:grid-cols-12 gap-2 items-center">
                 {/* Nombre del campo */}
@@ -341,7 +341,7 @@ export function CreateTableModal({ open, onOpenChange }: CreateTableModalProps) 
                 placeholder={t.modals.tableModal.tableNamePlaceholder}
                 value={tableName}
                 onChange={(e) => setTableName(e.target.value)}
-                className="bg-slate-50 dark:bg-zinc-950 border-slate-300 dark:border-zinc-800 text-slate-900 dark:text-zinc-100 text-xs h-9 w-full shadow-sm"
+                className="bg-slate-50 dark:bg-zinc-950 border-slate-300 dark:border-zinc-800 text-slate-900 dark:text-zinc-100 text-xs h-9 w-full"
                 required
               />
             </div>
@@ -378,7 +378,7 @@ export function CreateTableModal({ open, onOpenChange }: CreateTableModalProps) 
               placeholder={t.modals.tableModal.notePlaceholder}
               value={note}
               onChange={(e) => setNote(e.target.value)}
-              className="bg-slate-50 dark:bg-zinc-950 border-slate-300 dark:border-zinc-800 text-slate-900 dark:text-zinc-100 text-xs h-8 w-full placeholder:text-slate-400 dark:placeholder:text-zinc-500 shadow-sm"
+              className="bg-slate-50 dark:bg-zinc-950 border-slate-300 dark:border-zinc-800 text-slate-900 dark:text-zinc-100 text-xs h-8 w-full placeholder:text-slate-400 dark:placeholder:text-zinc-500"
             />
           </div>
 

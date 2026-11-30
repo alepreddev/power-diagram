@@ -320,7 +320,7 @@ export function SqlExchangeModal({
             </div>
 
             {/* Visor de código SQL con scrollbar vertical y horizontal garantizados */}
-            <div className="flex-1 min-h-0 relative border border-slate-300 dark:border-zinc-800 rounded-lg overflow-hidden bg-white dark:bg-zinc-950 shadow-inner">
+            <div className="flex-1 min-h-0 relative border border-slate-300 dark:border-zinc-800 rounded-lg overflow-hidden bg-white dark:bg-zinc-950">
               <div className="absolute inset-0">
                 <CodeMirror
                   value={exportedSql}
@@ -362,7 +362,7 @@ export function SqlExchangeModal({
               </div>
 
               <div className="flex flex-wrap items-center gap-3">
-                <label className="text-xs text-slate-700 hover:text-slate-900 bg-white hover:bg-slate-100 border border-slate-300 dark:text-zinc-300 dark:hover:text-zinc-100 dark:bg-zinc-900 dark:hover:bg-zinc-800 dark:border-zinc-700 cursor-pointer inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md transition-colors shadow-sm">
+                <label className="text-xs text-slate-700 hover:text-slate-900 bg-white hover:bg-slate-100 border border-slate-300 dark:text-zinc-300 dark:hover:text-zinc-100 dark:bg-zinc-900 dark:hover:bg-zinc-800 dark:border-zinc-700 cursor-pointer inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md transition-colors">
                   <FileCode className="w-3.5 h-3.5 text-app-accent-text" />
                   <span>{t.modals.sqlExchange.loadSqlFile}</span>
                   <input
@@ -373,7 +373,7 @@ export function SqlExchangeModal({
                   />
                 </label>
 
-                <div className="flex items-center gap-3 text-xs text-slate-700 dark:text-zinc-300 bg-white dark:bg-zinc-900 px-3 py-1.5 rounded-md border border-slate-300 dark:border-zinc-800 shadow-sm">
+                <div className="flex items-center gap-3 text-xs text-slate-700 dark:text-zinc-300 bg-white dark:bg-zinc-900 px-3 py-1.5 rounded-md border border-slate-300 dark:border-zinc-800">
                   <label className="flex items-center gap-1.5 cursor-pointer hover:text-app-accent-text">
                     <input
                       type="radio"
@@ -401,7 +401,7 @@ export function SqlExchangeModal({
             </div>
 
             {/* Input de código SQL con scrollbar vertical y horizontal garantizados */}
-            <div className="flex-1 min-h-0 relative border border-slate-300 dark:border-zinc-800 rounded-lg overflow-hidden bg-white dark:bg-zinc-950 shadow-inner">
+            <div className="flex-1 min-h-0 relative border border-slate-300 dark:border-zinc-800 rounded-lg overflow-hidden bg-white dark:bg-zinc-950">
               <div className="absolute inset-0">
                 <CodeMirror
                   value={inputSql}
