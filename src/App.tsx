@@ -1,7 +1,19 @@
-import { useEffect } from "react";
+import { useEffect, lazy, Suspense } from "react";
+import { Loader2 } from "lucide-react";
 import { useDiagramStore } from "@/store/useDiagramStore";
 import { ProjectDashboard } from "@/components/dashboard/ProjectDashboard";
-import { Workspace } from "@/components/workspace/Workspace";
+
+const Workspace = lazy(() =>
+  import("@/components/workspace/Workspace").then((m) => ({ default: m.Workspace }))
+);
+
+function WorkspaceLoadingFallback() {
+  return (
+    <div className="h-screen w-screen flex items-center justify-center bg-slate-50 dark:bg-zinc-950 text-slate-500 dark:text-zinc-400">
+      <Loader2 className="w-6 h-6 animate-spin text-app-accent-text" />
+    </div>
+  );
+}
 
 export default function App() {
   const activeProject = useDiagramStore((state) => state.activeProject);
@@ -24,5 +36,13 @@ export default function App() {
     }
   }, []);
 
-  return activeProject ? <Workspace /> : <ProjectDashboard />;
+  if (!activeProject) {
+    return <ProjectDashboard />;
+  }
+
+  return (
+    <Suspense fallback={<WorkspaceLoadingFallback />}>
+      <Workspace />
+    </Suspense>
+  );
 }

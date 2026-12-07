@@ -24,6 +24,23 @@ export default defineConfig(async () => ({
     strictPort: true,
   },
   build: {
-    chunkSizeWarningLimit: 25000,
+    chunkSizeWarningLimit: 2000,
+    rolldownOptions: {
+      output: {
+        manualChunks(id) {
+          if (!id.includes("node_modules")) return;
+          if (id.includes("elkjs")) return "vendor-elk";
+          if (id.includes("@dbml")) return "vendor-dbml";
+          if (id.includes("@codemirror") || id.includes("@lezer") || id.includes("@uiw")) {
+            return "vendor-codemirror";
+          }
+          if (id.includes("@xyflow")) return "vendor-xyflow";
+          if (id.includes("lucide-react") || id.includes("radix-ui") || id.includes("@radix-ui")) {
+            return "vendor-ui";
+          }
+          if (id.includes("react") || id.includes("zustand")) return "vendor-react";
+        },
+      },
+    },
   },
 }));

@@ -1,4 +1,4 @@
-import { useState, useRef, useEffect } from "react";
+import { useState, useRef, useEffect, lazy, Suspense } from "react";
 import { isTauri } from "@tauri-apps/api/core";
 import { getCurrentWindow } from "@tauri-apps/api/window";
 import {
@@ -29,10 +29,23 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { CreateTableModal } from "@/components/modals/CreateTableModal";
-import { SqlExchangeModal } from "@/components/modals/SqlExchangeModal";
-import { DataDictionaryModal } from "@/components/modals/DataDictionaryModal";
-import { PreferencesModal } from "@/components/modals/PreferencesModal";
 import { ConfirmDialog } from "@/components/modals/ConfirmDialog";
+
+const SqlExchangeModal = lazy(() =>
+  import("@/components/modals/SqlExchangeModal").then((m) => ({
+    default: m.SqlExchangeModal,
+  }))
+);
+const DataDictionaryModal = lazy(() =>
+  import("@/components/modals/DataDictionaryModal").then((m) => ({
+    default: m.DataDictionaryModal,
+  }))
+);
+const PreferencesModal = lazy(() =>
+  import("@/components/modals/PreferencesModal").then((m) => ({
+    default: m.PreferencesModal,
+  }))
+);
 import { exportDiagramImage, copyDiagramImageToClipboard } from "@/lib/canvasExport";
 import {
   exportProjectAsPdiag,
@@ -448,22 +461,30 @@ export function WorkspaceHeader() {
       {/* Modales */}
       <CreateTableModal open={isCreateOpen} onOpenChange={setIsCreateOpen} />
 
-      <SqlExchangeModal
-        open={sqlModal.open}
-        onOpenChange={(open) => setSqlModal((prev) => ({ ...prev, open }))}
-        activeTab={sqlModal.tab}
-        onTabChange={(tab) => setSqlModal((prev) => ({ ...prev, tab }))}
-      />
+      <Suspense fallback={null}>
+        {sqlModal.open && (
+          <SqlExchangeModal
+            open={sqlModal.open}
+            onOpenChange={(open) => setSqlModal((prev) => ({ ...prev, open }))}
+            activeTab={sqlModal.tab}
+            onTabChange={(tab) => setSqlModal((prev) => ({ ...prev, tab }))}
+          />
+        )}
 
-      <DataDictionaryModal
-        open={isDictionaryOpen}
-        onOpenChange={setIsDictionaryOpen}
-      />
+        {isDictionaryOpen && (
+          <DataDictionaryModal
+            open={isDictionaryOpen}
+            onOpenChange={setIsDictionaryOpen}
+          />
+        )}
 
-      <PreferencesModal
-        open={isPreferencesOpen}
-        onOpenChange={setIsPreferencesOpen}
-      />
+        {isPreferencesOpen && (
+          <PreferencesModal
+            open={isPreferencesOpen}
+            onOpenChange={setIsPreferencesOpen}
+          />
+        )}
+      </Suspense>
 
       <ConfirmDialog
         open={pendingExitAction !== null}

@@ -1,7 +1,14 @@
-import ELK from "elkjs/lib/elk.bundled.js";
 import { recomputeGroupNodes, type DiagramNode, type TableEdge } from "./dbmlParser";
 
-const elk = new ELK();
+let elkPromise: Promise<InstanceType<typeof import("elkjs/lib/elk.bundled.js").default>> | null =
+  null;
+
+function getElkInstance() {
+  if (!elkPromise) {
+    elkPromise = import("elkjs/lib/elk.bundled.js").then(({ default: ELK }) => new ELK());
+  }
+  return elkPromise;
+}
 
 export type LayoutDirection = "RIGHT" | "DOWN";
 export type LayoutSpacing = "compact" | "normal" | "spacious";
@@ -82,6 +89,7 @@ export async function layoutDiagramWithElk(
   };
 
   try {
+    const elk = await getElkInstance();
     const layout = await elk.layout(elkGraph);
     if (!layout.children) return nodes;
 
