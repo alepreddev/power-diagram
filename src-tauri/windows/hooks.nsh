@@ -24,12 +24,20 @@
     Sleep 1000
   ${EndIf}
 
-  ; 3. Buscar posibles instalaciones previas registradas en HKCU o HKLM
+  ; 3. Buscar posibles instalaciones previas registradas en HKCU o HKLM (nuevo identificador y legado)
   ClearErrors
-  ReadRegStr $R0 HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\com.jose.power-diagram" "UninstallString"
+  ReadRegStr $R0 HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\app.power-diagram" "UninstallString"
+  ${If} $R0 == ""
+    ClearErrors
+    ReadRegStr $R0 HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\com.jose.power-diagram" "UninstallString"
+  ${EndIf}
   ${If} $R0 == ""
     ClearErrors
     ReadRegStr $R0 HKCU "Software\Microsoft\Windows\CurrentVersion\Uninstall\Power Diagram" "UninstallString"
+  ${EndIf}
+  ${If} $R0 == ""
+    ClearErrors
+    ReadRegStr $R0 HKLM "Software\Microsoft\Windows\CurrentVersion\Uninstall\app.power-diagram" "UninstallString"
   ${EndIf}
   ${If} $R0 == ""
     ClearErrors
@@ -62,8 +70,10 @@
 
   ; 4. Limpiar claves de desinstalacion obsoletas en HKLM (por si una version previa se instalo como admin o 'por maquina')
   ; para garantizar que solo exista una unica entrada limpia en HKCU.
+  DeleteRegKey HKLM "Software\Microsoft\Windows\CurrentVersion\Uninstall\app.power-diagram"
   DeleteRegKey HKLM "Software\Microsoft\Windows\CurrentVersion\Uninstall\com.jose.power-diagram"
   DeleteRegKey HKLM "Software\Microsoft\Windows\CurrentVersion\Uninstall\Power Diagram"
+  DeleteRegKey HKLM "Software\Wow6432Node\Microsoft\Windows\CurrentVersion\Uninstall\app.power-diagram"
   DeleteRegKey HKLM "Software\Wow6432Node\Microsoft\Windows\CurrentVersion\Uninstall\com.jose.power-diagram"
   DeleteRegKey HKLM "Software\Wow6432Node\Microsoft\Windows\CurrentVersion\Uninstall\Power Diagram"
 

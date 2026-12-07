@@ -1,8 +1,8 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
   "productName": "Power Diagram",
-  "version": "0.1.0",
-  "identifier": "com.jose.power-diagram",
+  "version": "1.0.0",
+  "identifier": "app.power-diagram",
   "build": {
     "beforeDevCommand": "pnpm dev",
     "devUrl": "http://localhost:1420",

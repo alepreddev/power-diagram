@@ -17,7 +17,7 @@
 
 ## 2. Almacenamiento de datos en tu dispositivo
 
-Toda la información necesaria para el funcionamiento de la aplicación se guarda localmente dentro del directorio de configuración de la aplicación asignado por tu sistema operativo (`com.jose.power-diagram`):
+Toda la información necesaria para el funcionamiento de la aplicación se guarda localmente dentro del directorio de configuración de la aplicación asignado por tu sistema operativo (`app.power-diagram`):
 
 - `erd_studio.db`: Base de datos SQLite local con tus proyectos, código DBML y posiciones del lienzo.
 - `window-state.json`: Preferencia técnica con el tamaño, posición y estado maximizado de la ventana principal.
