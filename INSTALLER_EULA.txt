@@ -2,7 +2,7 @@
                 ACUERDO DE LICENCIA Y TÉRMINOS DE USO DE POWER DIAGRAM
 ===============================================================================
 
-Versión: 0.1.0
+Versión: 1.0.0
 Titular del Copyright: © 2026 José Arocha
 Repositorio Oficial: https://github.com/alepreddev/power-diagram
 Tipo de Licencia: Licencia MIT (Código Abierto / Open Source)

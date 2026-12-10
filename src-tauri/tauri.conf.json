@@ -53,7 +53,9 @@
     "windows": {
       "allowDowngrades": true,
       "wix": {
-        "upgradeCode": "8c5d11c3-60d3-5baa-87e1-88400c71388c"
+        "upgradeCode": "8c5d11c3-60d3-5baa-87e1-88400c71388c",
+        "bannerPath": "windows/wix-banner.bmp",
+        "dialogImagePath": "windows/wix-dialog.bmp"
       },
       "nsis": {
         "installMode": "currentUser",
@@ -62,6 +64,9 @@
           "English"
         ],
         "displayLanguageSelector": false,
+        "installerIcon": "icons/icon.ico",
+        "headerImage": "windows/nsis-header.bmp",
+        "sidebarImage": "windows/nsis-sidebar.bmp",
         "installerHooks": "windows/hooks.nsh"
       }
     },
