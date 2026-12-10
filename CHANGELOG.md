@@ -2,6 +2,14 @@
 
 Todos los cambios notables de **Power Diagram** se documentan en este archivo siguiendo el formato [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y [Versionado Semántico](https://semver.org/lang/es/).
 
+## [1.0.1] - 2026-12-10
+
+### Corregido
+- Actualizada la versión mostrada dentro del acuerdo de licencia del instalador (`INSTALLER_EULA.txt`) para reflejar correctamente la versión en curso en lugar de `0.1.0`.
+
+### Mejorado
+- Añadidos gráficos de marca oficiales (`nsis-sidebar.bmp`, `nsis-header.bmp`, `wix-dialog.bmp`, `wix-banner.bmp`) e icono `icon.ico` en los instaladores de Windows (NSIS `.exe` y WiX `.msi`).
+
 ## [1.0.0] - 2026-12-07
 
 ### Añadido

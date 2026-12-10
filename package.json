@@ -1,7 +1,7 @@
 {
   "name": "power-diagram",
   "private": true,
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Editor visual de diagramas entidad-relación (ERD) y arquitecto SQL",
   "license": "MIT",
   "author": "José Arocha",
